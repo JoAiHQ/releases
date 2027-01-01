@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "app": "appointments",
+  "artifact": "desktop",
+  "channel": "stable",
+  "sequence": 501,
+  "release": {
+    "version": "1.0.0",
+    "rollout_percent": 100,
+    "notes": "JoAi appointments 1.0.0 desktop release",
+    "targets": {
+      "darwin-aarch64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-macos-aarch64.app.zip",
+        "size": 25711076,
+        "sha256": "4edf3d45a7c2f2d4db2c4cc943ca0fe81a7b0813d2eccae01e46208141e81886",
+        "signature": "pod96iSrH7nUUIaKGjr8uHBCUOSFYMaRqW4ZnuETggSBnSa/O7XEdQfPMtG52WXDscbim6Sq1WM/EPBNlubRAg=="
+      },
+      "darwin-aarch64-dmg": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-macos-aarch64.dmg",
+        "size": 28756782,
+        "sha256": "2ca0062880a2f158f4eeebcd8473312f93aab44b2328d9fa84b8451fdd6b1703",
+        "signature": "1ecJUE5ZOOv/QZsRnz0HItRuuUXmUrYuCKnl3rQkljYfHmx/S8GCf8rNN2iL2GpjyYvCsPVnJVV94TBDUeS/BA=="
+      },
+      "darwin-x86_64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-macos-x86_64.app.zip",
+        "size": 27760532,
+        "sha256": "6876cd3f2b41667786d069054492c63a1cd8889aa7769bef8dc6638ce8e04842",
+        "signature": "xnPvxdJ+md0xaXWqBUl18I8wbtlU6vngV9fRdFIVhaQ4xahFooCJrpwuf77J4lly0SncAGnK80M7fV4ZUBJzAA=="
+      },
+      "darwin-x86_64-dmg": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-macos-x86_64.dmg",
+        "size": 31212860,
+        "sha256": "e63af58c8573fd3474b3fc9a9b640c5f95f03d612f79633dbe651fac33fff6ef",
+        "signature": "6Ospc5ROCrfxURmdEyCvq48oFYx6wLgP8IVmAafcBfT88B6R/buhWkiNL8J6AwmERdc+T9CMHIcxCaJVLD4hBA=="
+      },
+      "linux-x64-appimage": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-linux-x86_64.AppImage",
+        "size": 28793336,
+        "sha256": "94b2385c0f05d9ea6320f7848d22435cb3fbcb2bb27d54c8086d750981166614",
+        "signature": "pBUO8hmzb2IbQRZmp7km6v3wDcGhT59S2mAS30+uTdLvDf8eXNCtFndcHqvbDKrQKSt1YsYYCfLU/Dy67FBjDw=="
+      },
+      "linux-x86_64-deb": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments_1.0.0_amd64.deb",
+        "size": 30147842,
+        "sha256": "e4adf6d8878635ce724e12e1ca40f05a6803028e84c44c70140b99833bb2595d",
+        "signature": "BGIDulrHja5q7Icxsm3BjpFe55Jept/1vfx73Yn+Nj3PgK6MHP/KXk272J21ThzHmus+nTyyO4zoB0gM4K5EAg=="
+      },
+      "windows-x64-setup": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-windows-x86_64-setup.exe",
+        "size": 85420880,
+        "sha256": "c296941928eef5d5c5acebab19d29dec0c2601de4c9605e782323c248717df66",
+        "signature": "R5ZnK+3M3pm+f511kEByp1QPU139eqhOy9A+gDsFCDyU7Bgf3dOs1pcfjRnTpEzOrnEG5kHGKGqdo3fq9BX6Bw=="
+      },
+      "windows-x86_64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/appointments-v1.0.0/joai-appointments-windows-x86_64.zip",
+        "size": 25017514,
+        "sha256": "0a4264a7ab14338a34993d63d714f7175027e91e8d39c50b8b709e8a79d8b767",
+        "signature": "PIyrK/aywB7rtFakKcPw9kuwWhPdC3x3RLgyikO7B97pImE0i8i6kp4JvIpLc6wgWU6P3YKSaGeZaEBIVkGTBA=="
+      }
+    }
+  }
+}
