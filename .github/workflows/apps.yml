@@ -195,7 +195,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo install --git https://github.com/anomalyco/rune --rev "$RUNE_REV" --locked --package rune-update --bin rune-update-sign --features manifest-sign
+          cargo install --git https://github.com/anomalyco/rune --rev "$RUNE_REV" --locked --bin rune-update-sign --features manifest-sign rune-update
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
       - name: Download bundle artifacts
