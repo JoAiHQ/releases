@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "app": "console",
+  "artifact": "desktop",
+  "channel": "stable",
+  "sequence": 701,
+  "release": {
+    "version": "0.1.0",
+    "rollout_percent": 100,
+    "notes": "JoAi console 0.1.0 desktop release",
+    "targets": {
+      "darwin-aarch64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-aarch64.app.zip",
+        "size": 23703647,
+        "sha256": "37dd310f042dedf03e482ae522c7e69b56f229bc02518abc8283cde4f59b846e",
+        "signature": "p8v7du8fT/j8HQPgVCAhgApo56jCz615WkaEvZXs+x62tOPlVi9TKqIG0/VWg1MzSFM4sdAlSNdLGfABLAr4Dg=="
+      },
+      "darwin-aarch64-dmg": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-aarch64.dmg",
+        "size": 26585929,
+        "sha256": "461b05a6ef8ca44973aee5f80c332d9105d7ac67e92332dc23240567a119ccb7",
+        "signature": "5lo8zzVkuSw2H4SDWXyIf7WefAs41pKB9kJ85qaxt5qTcpj15F62wA8uup0TGOmZHYJ75HRtByAp36MZ0a85Bw=="
+      },
+      "darwin-x86_64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-x86_64.app.zip",
+        "size": 25595210,
+        "sha256": "08c5b463611a93b1db9733ca654faa966390d37ca28a4cd8901d671efa576667",
+        "signature": "jZGSyOAFu64HQTz3Uuo/VlRYCIl9/chSMpyptf+06eDUjPGOqbs+esY0aEYtffPXwaQyl/8+Xt2OLp9m7ZlQCQ=="
+      },
+      "darwin-x86_64-dmg": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-x86_64.dmg",
+        "size": 28839567,
+        "sha256": "61f19f98b5683c12540422a3b0203d8a7226b7a25df62e1fff15c41910d6aef6",
+        "signature": "+1SaAebTxPuy4Eg6O2QtWqj5qi1yU6uyuiOSo51SnY6xSsCW4e7kaojMbcKuZ0hPzJn7dtuNH6memblQt/r+AA=="
+      },
+      "linux-x64-appimage": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-linux-x86_64.AppImage",
+        "size": 26761720,
+        "sha256": "227655717e7d0f487e738e59d39bcd585bdc2de60073ab68624f2e255f7a7e2e",
+        "signature": "WlVV48RztvvOjDRklLNUGK5kOLtzlr3Ws9ZcOis827WaRoQ/kWNyCZ8yr1+ODsd+UDQHYZLja2oTQ5d+UX2qCw=="
+      },
+      "linux-x86_64-deb": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console_0.1.0_amd64.deb",
+        "size": 27863252,
+        "sha256": "f0f70a0acd499d1b1dc5275b9ccfa302e5a7462c3e32bc83e6fea31e1fdb269e",
+        "signature": "tM7JEXo/xTJKyx+jW5VsU5lNfIjRtZCE3Jk6KDsZEKZk+NpBt3xV4G2XZ4dk3UbrDecBUJS6nr2/GhjYjCQtAQ=="
+      },
+      "windows-x64-setup": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-windows-x86_64-setup.exe",
+        "size": 76356968,
+        "sha256": "7391bd423b9a82e76dd5bac76ab00c87c0c9a8f58f9be236885e2a4c575365da",
+        "signature": "lG+o08u26akZj+e44zYghzvwiWpqEqjUkGFTiEHqEndsYTSnt+J6PV/K0JM7xr1AcNtrLJMVXjhjmlvDEUIWAw=="
+      },
+      "windows-x86_64": {
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-windows-x86_64.zip",
+        "size": 22871230,
+        "sha256": "1a8c4c788d57f85eb196150a750c070bacc9dc8e16ea8d7ff375d9ab1a85f497",
+        "signature": "elFargpy+VEvSNGuxSxhKALKAvP1v8z9k6NUFYA/1VxBm4LmSJPMWboHuFKCrnw4s9GecKCXR88sAs2N7eXkCQ=="
+      }
+    }
+  }
+}
