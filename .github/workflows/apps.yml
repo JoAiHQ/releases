@@ -154,6 +154,8 @@ jobs:
           extra=()
           if [ "${{ matrix.os }}" = "macos" ]; then
             extra+=(--sign-identity "Developer ID Application: vLeap e.U. (SY59U6Q75Y)" --notarize)
+          elif [ "${{ matrix.os }}" = "linux" ]; then
+            extra+=(--category "Office")
           fi
           rune bundle \
             --manifest-path "apps/${APP}/Cargo.toml" \
