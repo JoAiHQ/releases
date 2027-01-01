@@ -1,0 +1,268 @@
+name: apps-desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App slug
+        required: true
+        type: choice
+        options: [appointments, console]
+      version:
+        description: Release version (for example 0.2.0)
+        required: true
+        type: string
+      sha:
+        description: Commit SHA in JoAiHQ/apps
+        required: true
+        type: string
+
+concurrency:
+  group: apps-desktop-${{ inputs.app }}
+  cancel-in-progress: false
+
+env:
+  APP: ${{ inputs.app }}
+  VERSION: ${{ inputs.version }}
+  TAG: ${{ inputs.app }}-v${{ inputs.version }}
+  RELEASES_REPO: JoAiHQ/releases
+  APPS_REPO: JoAiHQ/apps
+  RUNE_REV: fe9b5cfd5409a32d66958d3ecad4645197ae2c75
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Ensure app release exists
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.JOAI_GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --repo "$RELEASES_REPO" \
+              --title "JoAi $APP $VERSION" \
+              --notes "Desktop release of JoAi $APP $VERSION."
+          fi
+
+  build:
+    needs: prepare
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            platform: macos-arm64
+            os: macos
+            target: aarch64-apple-darwin
+            formats: app-zip,dmg
+          - runner: macos-15-intel
+            platform: macos-x64
+            os: macos
+            target: x86_64-apple-darwin
+            formats: app-zip,dmg
+          - runner: ubuntu-22.04
+            platform: linux-x64
+            os: linux
+            target: x86_64-unknown-linux-gnu
+            formats: appimage,deb
+          - runner: windows-latest
+            platform: windows-x64
+            os: windows
+            target: x86_64-pc-windows-msvc
+            formats: win-setup,win-zip
+
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout JoAi apps
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.APPS_REPO }}
+          token: ${{ secrets.JOAI_GITHUB_TOKEN }}
+          ref: ${{ inputs.sha }}
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+
+      - name: Install Rune CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo install --git https://github.com/anomalyco/rune --rev "$RUNE_REV" --locked --bin rune rune-cli
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Install Linux packaging dependencies
+        if: matrix.os == 'linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev libegl1-mesa-dev libfontconfig1-dev librsvg2-dev
+          sudo wget -q -O /usr/local/bin/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          sudo chmod +x /usr/local/bin/appimagetool
+          echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
+
+      - name: Import Apple Developer ID certificate
+        if: matrix.os == 'macos'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          CERT_PATH="$RUNNER_TEMP/certificate.p12"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+          KEYCHAIN_PWD=$(openssl rand -base64 32)
+          echo "$APPLE_CERTIFICATE" | base64 --decode > "$CERT_PATH"
+          security create-keychain -p "$KEYCHAIN_PWD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PWD" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$APPLE_CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PWD" "$KEYCHAIN_PATH"
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+
+      - name: Setup Apple notarization
+        if: matrix.os == 'macos'
+        shell: bash
+        run: |
+          mkdir -p "$HOME/private_keys"
+          echo "${{ secrets.FASTLANE_APPLE_API_KEY_BASE64 }}" | base64 --decode > "$HOME/private_keys/AuthKey.p8"
+          {
+            echo "APPLE_NOTARY_KEY=$HOME/private_keys/AuthKey.p8"
+            echo "APPLE_NOTARY_KEY_ID=QK38U528RU"
+            echo "APPLE_NOTARY_ISSUER_ID=b7a5eb53-8cf6-4fd4-a4ce-20e375962c2e"
+          } >> "$GITHUB_ENV"
+
+      - name: Build desktop bundle
+        shell: bash
+        env:
+          APP_ENV: mainnet
+          JOAI_APP_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "${{ matrix.os }}" = "macos" ]; then
+            extra+=(--sign-identity "Developer ID Application: vLeap e.U. (SY59U6Q75Y)" --notarize)
+          fi
+          rune bundle \
+            --manifest-path "apps/${APP}/Cargo.toml" \
+            --package "joai-${APP}" \
+            --bin "joai-${APP}" \
+            --target "${{ matrix.target }}" \
+            --version "$VERSION" \
+            --build-version "${GITHUB_RUN_NUMBER}" \
+            --out-dir "dist/${{ matrix.platform }}" \
+            --format "${{ matrix.formats }}" \
+            "${extra[@]}"
+
+      - name: Upload bundle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.platform }}
+          path: dist/${{ matrix.platform }}/
+          if-no-files-found: error
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout releases repo
+        uses: actions/checkout@v4
+        with:
+          path: release-repo
+          token: ${{ secrets.JOAI_GITHUB_TOKEN }}
+          ref: main
+
+      - name: Install rune-update-sign
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo install --git https://github.com/anomalyco/rune --rev "$RUNE_REV" --locked --package rune-update --bin rune-update-sign --features manifest-sign
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Download bundle artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          path: downloaded
+
+      - name: Assemble release assets and signed manifest
+        shell: bash
+        env:
+          RUNE_UPDATE_SIGNING_KEY: ${{ secrets.RUNE_UPDATE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          mkdir -p release-assets
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              *.bundle.json) ;;
+              *) cp "$file" release-assets/ ;;
+            esac
+          done < <(find downloaded -type f -print0)
+
+          args=()
+          while IFS= read -r -d '' receipt; do
+            args+=(--from-bundle "${receipt}@https://github.com/${RELEASES_REPO}/releases/download/${TAG}")
+          done < <(find downloaded -type f -name '*.bundle.json' -print0 | sort -z)
+
+          if [ "${#args[@]}" -eq 0 ]; then
+            echo "no bundle receipts found" >&2
+            exit 1
+          fi
+
+          mkdir -p "release-repo/apps/${APP}"
+          rune-update-sign manifest \
+            --app "$APP" \
+            --artifact desktop \
+            --channel stable \
+            --version "$VERSION" \
+            --sequence "$(( GITHUB_RUN_NUMBER * 100 + GITHUB_RUN_ATTEMPT ))" \
+            --notes "JoAi ${APP} ${VERSION} desktop release" \
+            "${args[@]}" \
+            --key-env RUNE_UPDATE_SIGNING_KEY \
+            -o "release-repo/apps/${APP}/latest.json"
+          cp "release-repo/apps/${APP}/latest.json" release-assets/latest.json
+
+      - name: Upload release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.JOAI_GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload "$TAG" release-assets/* --repo "$RELEASES_REPO" --clobber
+
+      - name: Commit app manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "apps/${APP}/latest.json"
+          if git diff --cached --quiet; then
+            echo "manifest unchanged"
+            exit 0
+          fi
+          git commit -m "Update ${APP} desktop manifest to ${VERSION}"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "could not push manifest after retries" >&2
+          exit 1
