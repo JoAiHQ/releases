@@ -53,6 +53,9 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
+    env:
+      CARGO_PROFILE_RELEASE_DEBUG: 'false'
+      RUSTFLAGS: '-C debuginfo=0'
     strategy:
       fail-fast: false
       matrix:
