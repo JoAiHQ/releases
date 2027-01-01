@@ -3,59 +3,59 @@
   "app": "console",
   "artifact": "desktop",
   "channel": "stable",
-  "sequence": 701,
+  "sequence": 901,
   "release": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "rollout_percent": 100,
-    "notes": "JoAi console 0.1.0 desktop release",
+    "notes": "JoAi console 0.1.1 desktop release",
     "targets": {
       "darwin-aarch64": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-aarch64.app.zip",
-        "size": 23703647,
-        "sha256": "37dd310f042dedf03e482ae522c7e69b56f229bc02518abc8283cde4f59b846e",
-        "signature": "p8v7du8fT/j8HQPgVCAhgApo56jCz615WkaEvZXs+x62tOPlVi9TKqIG0/VWg1MzSFM4sdAlSNdLGfABLAr4Dg=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-macos-aarch64.app.zip",
+        "size": 23787972,
+        "sha256": "ed4c8e0537eb6e544da5a864968cac88517041e3e2bd197522e81465430a93ad",
+        "signature": "MOpbItMfF+3pgzVG7q+C53sUU7dp6lGH7xZHaf8XYIWdgdvM+4MwY8ZoAaHTRcpRDWbLiHOUpkpPOdvlLa5oAg=="
       },
       "darwin-aarch64-dmg": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-aarch64.dmg",
-        "size": 26585929,
-        "sha256": "461b05a6ef8ca44973aee5f80c332d9105d7ac67e92332dc23240567a119ccb7",
-        "signature": "5lo8zzVkuSw2H4SDWXyIf7WefAs41pKB9kJ85qaxt5qTcpj15F62wA8uup0TGOmZHYJ75HRtByAp36MZ0a85Bw=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-macos-aarch64.dmg",
+        "size": 26667942,
+        "sha256": "8987d26b6337a795a0d4dd42f193ef6c1b210d4c0ba0361d49472f36f2bfbd03",
+        "signature": "66EYgbzNCPi5wGjkQwz95f7ikYelQcnTqWtXdoXzRgK8Z6pDKNc/pqcLHoc6H68PC1w1h/Th4XfPyd23hreNDw=="
       },
       "darwin-x86_64": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-x86_64.app.zip",
-        "size": 25595210,
-        "sha256": "08c5b463611a93b1db9733ca654faa966390d37ca28a4cd8901d671efa576667",
-        "signature": "jZGSyOAFu64HQTz3Uuo/VlRYCIl9/chSMpyptf+06eDUjPGOqbs+esY0aEYtffPXwaQyl/8+Xt2OLp9m7ZlQCQ=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-macos-x86_64.app.zip",
+        "size": 25676112,
+        "sha256": "6c4c65d234f85b811bc635849729342e72a594a69ad75401979002943bb770e5",
+        "signature": "1sdGE8oVZ8xyQv4pjyp6K0u09kdhOct71GCzj+7fys3Nizt2ou/TcQlM8RDZXcBa9+kJUtUvyh0j7j3r05Q3DQ=="
       },
       "darwin-x86_64-dmg": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-macos-x86_64.dmg",
-        "size": 28839567,
-        "sha256": "61f19f98b5683c12540422a3b0203d8a7226b7a25df62e1fff15c41910d6aef6",
-        "signature": "+1SaAebTxPuy4Eg6O2QtWqj5qi1yU6uyuiOSo51SnY6xSsCW4e7kaojMbcKuZ0hPzJn7dtuNH6memblQt/r+AA=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-macos-x86_64.dmg",
+        "size": 28928996,
+        "sha256": "21784850e960e4f21180be557b398218dfb0d50ccaa84cb4311c23b99083cfd2",
+        "signature": "O/cqZzQkLlSR1OhJIJMX5h/+OUf5oxZzunMaiqCY3UFIDitxW6kFwqUXtvBzzYe/5l8ej4p/ssr35TisCKgZAQ=="
       },
       "linux-x64-appimage": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-linux-x86_64.AppImage",
-        "size": 26761720,
-        "sha256": "227655717e7d0f487e738e59d39bcd585bdc2de60073ab68624f2e255f7a7e2e",
-        "signature": "WlVV48RztvvOjDRklLNUGK5kOLtzlr3Ws9ZcOis827WaRoQ/kWNyCZ8yr1+ODsd+UDQHYZLja2oTQ5d+UX2qCw=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-linux-x86_64.AppImage",
+        "size": 26872312,
+        "sha256": "78ed79a80348063ec1a733cf35ae37eca5ca3d9e2db06a1a0ba7329abe96e2fe",
+        "signature": "jcqV6ZKjeHRIFx1bMGFL4V+/d9MySJqx1CYyBe7ftcP01pCYVxbNLqghLk/QCbQZ+VkwyeAyMNT3Bv/J584YCg=="
       },
       "linux-x86_64-deb": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console_0.1.0_amd64.deb",
-        "size": 27863252,
-        "sha256": "f0f70a0acd499d1b1dc5275b9ccfa302e5a7462c3e32bc83e6fea31e1fdb269e",
-        "signature": "tM7JEXo/xTJKyx+jW5VsU5lNfIjRtZCE3Jk6KDsZEKZk+NpBt3xV4G2XZ4dk3UbrDecBUJS6nr2/GhjYjCQtAQ=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console_0.1.1_amd64.deb",
+        "size": 27956420,
+        "sha256": "886ffc441bb38eb79e7cc1135d9eb72db4803a0b29d5742fd160eced5603df88",
+        "signature": "ggZ0/dApv9dFbv2FQ6MZvlPiSqi+/sb/KUPae6mhDKYOQeKtQe3KgIG5maUGXB2boun/esh2HmNryXU+tR3GAw=="
       },
       "windows-x64-setup": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-windows-x86_64-setup.exe",
-        "size": 76356968,
-        "sha256": "7391bd423b9a82e76dd5bac76ab00c87c0c9a8f58f9be236885e2a4c575365da",
-        "signature": "lG+o08u26akZj+e44zYghzvwiWpqEqjUkGFTiEHqEndsYTSnt+J6PV/K0JM7xr1AcNtrLJMVXjhjmlvDEUIWAw=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-windows-x86_64-setup.exe",
+        "size": 76594840,
+        "sha256": "2d1839dcd657aa12d1cb30c7ae822e4177aa387f4bde863a8a3eb57d6d7909fc",
+        "signature": "EA9you+B6YKRT/qhigvtEmmtI61wy3Bgs2+2xP6dK3EJUfRyncQOdULQ+dF6EqF+g2LEW7TiNEDBXfYQVPgQDg=="
       },
       "windows-x86_64": {
-        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.0/joai-console-windows-x86_64.zip",
-        "size": 22871230,
-        "sha256": "1a8c4c788d57f85eb196150a750c070bacc9dc8e16ea8d7ff375d9ab1a85f497",
-        "signature": "elFargpy+VEvSNGuxSxhKALKAvP1v8z9k6NUFYA/1VxBm4LmSJPMWboHuFKCrnw4s9GecKCXR88sAs2N7eXkCQ=="
+        "url": "https://github.com/JoAiHQ/releases/releases/download/console-v0.1.1/joai-console-windows-x86_64.zip",
+        "size": 22939118,
+        "sha256": "eb744f06df842004de3e666e3fa49ee54f78c494b205422ce1b3566a3333c4ea",
+        "signature": "EvPWqXKjvebfV3JvywUIUC1Cqkbk92qA+4NZRxZAYZLo+Mjg1TJujwG2gWXkAbtO2SsIqi4hqHkwH91v+QqJDg=="
       }
     }
   }
