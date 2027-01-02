@@ -85,6 +85,35 @@ jobs:
           token: ${{ secrets.JOAI_GITHUB_TOKEN }}
           ref: ${{ inputs.sha }}
 
+      - name: Free macOS runner disk space
+        if: matrix.os == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h /
+          # Bundling only needs codesign and notarytool from the default Xcode: drop the
+          # other preinstalled Xcode versions, the simulators and the Android SDK so both
+          # architectures fit on the runner's disk.
+          default_xcode="$(readlink -f "$(xcode-select -p | sed 's|/Contents/Developer$||')")"
+          case "$default_xcode" in
+            /Applications/Xcode*.app)
+              for app in /Applications/Xcode*.app; do
+                [ -e "$app" ] || continue
+                if [ "$(readlink -f "$app")" = "$default_xcode" ]; then
+                  continue
+                fi
+                sudo rm -rf "$app"
+              done
+              ;;
+          esac
+          sudo rm -rf \
+            /Users/runner/Library/Android \
+            /Users/runner/Library/Developer/CoreSimulator \
+            /Users/runner/Library/Developer/Xcode/DerivedData \
+            /Library/Developer/CoreSimulator \
+            /Users/runner/Library/Caches/Homebrew
+          df -h /
+
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -164,6 +193,9 @@ jobs:
             elif [ "${{ matrix.os }}" = "linux" ]; then
               extra+=(--category "Office")
             fi
+            if [ "${{ matrix.os }}" = "macos" ]; then
+              df -h /
+            fi
             rune bundle \
               --manifest-path "apps/${APP}/Cargo.toml" \
               --package "joai-${APP}" \
@@ -177,6 +209,7 @@ jobs:
             if [ "${{ matrix.os }}" = "macos" ]; then
               # Keep the macOS runner within disk while building both architectures.
               rm -rf "target/${target}"
+              df -h /
             fi
           done
 
