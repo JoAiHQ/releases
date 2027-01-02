@@ -208,14 +208,19 @@ jobs:
               "${extra[@]}"
             if [ "${{ matrix.os }}" = "macos" ]; then
               # Build the DMG with explicit headroom: hdiutil's auto-sized image can run
-              # out of space while copying the cross-compiled binary.
-              app_bundle="$(find "dist/${platform_name}" -maxdepth 1 -name "*.app" -print -quit)"
+              # out of space while copying the cross-compiled binary. The app itself is
+              # already inside the app-zip, so unpack it into a scratch folder.
+              zip_file="$(find "dist/${platform_name}" -maxdepth 1 -name "*.app.zip" -print -quit)"
+              dmg_tmp="$(mktemp -d)"
+              ditto -x -k "$zip_file" "$dmg_tmp"
+              app_bundle="$(find "$dmg_tmp" -maxdepth 1 -name "*.app" -print -quit)"
               app_name="$(basename "$app_bundle" .app)"
               arch="${target%%-*}"
               dmg="dist/${platform_name}/joai-${APP}-macos-${arch}.dmg"
               app_mb="$(du -sm "$app_bundle" | cut -f1)"
               hdiutil create -volname "$app_name" -size "$((app_mb + 128))m" \
                 -srcfolder "$app_bundle" -ov -format UDZO "$dmg"
+              rm -rf "$dmg_tmp"
               xcrun notarytool submit "$dmg" \
                 --key "$APPLE_NOTARY_KEY" --key-id "$APPLE_NOTARY_KEY_ID" \
                 --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
