@@ -64,7 +64,7 @@ jobs:
             platform: macos
             os: macos
             targets: aarch64-apple-darwin,x86_64-apple-darwin
-            formats: app-zip,dmg
+            formats: app-zip
           - runner: ubuntu-22.04
             platform: linux-x64
             os: linux
@@ -207,6 +207,19 @@ jobs:
               --format "${{ matrix.formats }}" \
               "${extra[@]}"
             if [ "${{ matrix.os }}" = "macos" ]; then
+              # Build the DMG with explicit headroom: hdiutil's auto-sized image can run
+              # out of space while copying the cross-compiled binary.
+              app_bundle="$(find "dist/${platform_name}" -maxdepth 1 -name "*.app" -print -quit)"
+              app_name="$(basename "$app_bundle" .app)"
+              arch="${target%%-*}"
+              dmg="dist/${platform_name}/joai-${APP}-macos-${arch}.dmg"
+              app_mb="$(du -sm "$app_bundle" | cut -f1)"
+              hdiutil create -volname "$app_name" -size "$((app_mb + 128))m" \
+                -srcfolder "$app_bundle" -ov -format UDZO "$dmg"
+              xcrun notarytool submit "$dmg" \
+                --key "$APPLE_NOTARY_KEY" --key-id "$APPLE_NOTARY_KEY_ID" \
+                --issuer "$APPLE_NOTARY_ISSUER_ID" --wait
+              xcrun stapler staple "$dmg"
               # Keep the macOS runner within disk while building both architectures.
               rm -rf "target/${target}"
               df -h /
